@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>OrbitalGuard | Monitoramento de Lixo Espacial</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #060b1f;
+            color: white;
+        }
+
+        header {
+            padding: 32px;
+            background: linear-gradient(90deg, #101c4a, #162f6f);
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 40px;
+        }
+
+        header p {
+            margin-top: 10px;
+            color: #cbd5ff;
+        }
+
+        .container {
+            padding: 32px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: #101936;
+            border: 1px solid #2b3a75;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 0 18px rgba(61, 106, 255, 0.18);
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 32px;
+            color: #6ea8ff;
+        }
+
+        .card p {
+            color: #d8e0ff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #101936;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 16px;
+            border-bottom: 1px solid #26345f;
+            text-align: left;
+        }
+
+        th {
+            background: #172556;
+            color: #9dbbff;
+        }
+
+        .risk-Alto {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .risk-Médio {
+            color: #ffd166;
+            font-weight: bold;
+        }
+
+        .risk-Baixo {
+            color: #6ee7b7;
+            font-weight: bold;
+        }
+
+        .section-title {
+            margin-bottom: 16px;
+            font-size: 26px;
+        }
+
+        footer {
+            padding: 24px;
+            text-align: center;
+            color: #9ca3af;
+            background: #040817;
+            margin-top: 32px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>OrbitalGuard</h1>
+        <p>Dashboard de monitoramento de lixo espacial e risco de colisão orbital</p>
+    </header>
+
+    <main class="container">
+        <section class="cards">
+            <div class="card">
+                <h2>{{ total }}</h2>
+                <p>Objetos monitorados</p>
+            </div>
+            <div class="card">
+                <h2>{{ high_risk }}</h2>
+                <p>Riscos altos</p>
+            </div>
+            <div class="card">
+                <h2>{{ medium_risk }}</h2>
+                <p>Riscos médios</p>
+            </div>
+            <div class="card">
+                <h2>{{ low_risk }}</h2>
+                <p>Riscos baixos</p>
+            </div>
+        </section>
+
+        <h2 class="section-title">Objetos orbitais monitorados</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Objeto</th>
+                    <th>Órbita</th>
+                    <th>Altitude</th>
+                    <th>Velocidade</th>
+                    <th>Risco</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in debris_data %}
+                <tr>
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.object }}</td>
+                    <td>{{ item.orbit }}</td>
+                    <td>{{ item.altitude }}</td>
+                    <td>{{ item.speed }}</td>
+                    <td class="risk-{{ item.risk }}">{{ item.risk }}</td>
+                    <td>{{ item.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        Projeto desenvolvido para Global Solution 2026 | Cloud Solutions & Scalable Infrastructure
+    </footer>
+</body>
+</html>
